@@ -1,0 +1,22 @@
+# Render Blueprint for Backend Deployment
+services:
+  - type: web
+    name: dlt-chat-backend
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: MONGODB_URI
+        sync: false  # Set this in Render dashboard
+      - key: JWT_SECRET
+        sync: false  # Set this in Render dashboard (generate a strong random string)
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        sync: false  # Set to your frontend URL (e.g., https://your-frontend.vercel.app)
+
+

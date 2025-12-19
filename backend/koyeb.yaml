@@ -1,0 +1,25 @@
+# Koyeb deployment configuration for backend
+name: dlt-chat-backend
+services:
+  - name: backend
+    github:
+      repo: your-username/dlt-chat
+      branch: main
+      build_command: cd backend && npm install
+      run_command: cd backend && npm start
+    ports:
+      - port: 3000
+        http:
+          routes:
+            - path: /
+    env:
+      - name: NODE_ENV
+        value: production
+      - name: PORT
+        value: "3000"
+      # Set these in Koyeb dashboard:
+      # - MONGODB_URI
+      # - JWT_SECRET
+      # - FRONTEND_URL
+
+
